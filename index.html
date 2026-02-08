@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فروشگاه ما - بهترین سایت</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav">
+        <div class="logo">فروشگاه ما</div>
+        <ul class="nav-links">
+          <li><a href="#home">خانه</a></li>
+          <li><a href="#products">فروشگاه</a></li>
+          <li><a href="#about">درباره</a></li>
+          <li><a href="#contact">ارتباط با ما</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="cart-btn" onclick="toggleCart()">
+            🛒 سبد
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1>مد برتر</h1>
+        <p>
+          برترین لباس های ماندگار را پیدا کنید که سبک منحصر به فرد شما را تعریف
+          می‌کنند و کمد لباس شما را پر می‌کنند
+        </p>
+        <a href="#products" class="cta-btn">کالکشن فروشگاه</a>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="section-title">
+        <h2>کالکشن ویژه</h2>
+        <p>منتخب برای شما</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all')">
+          همه
+        </button>
+        <button class="filter-btn" onclick="filterProducts('مردانه')">
+          مردانه
+        </button>
+        <button class="filter-btn" onclick="filterProducts('زنانه')">
+          زنانه
+        </button>
+        <button class="filter-btn" onclick="filterProducts('اکسسوری')">
+          اکسسوری
+        </button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-content">
+        <div class="cart-header">
+          <h3>🛍️ سبد خرید</h3>
+          <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cartItems">
+          <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <p>Your cart is empty</p>
+          </div>
+        </div>
+
+        <div class="cart-total" id="cartTotal" style="display: none">
+          <div class="total-price" id="totalPrice">مجموع: $0.00</div>
+          <button class="checkout-btn" onclick="showCheckout()">
+            تسویه حساب
+          </button>
+        </div>
+
+        <div class="checkout-form" id="checkoutForm">
+          <button class="back-to-cart" onclick="hideCheckout()">
+            ← بازگشت به سبد خرید
+          </button>
+
+          <form onsubmit="processOrder(event)">
+            <div class="form-section">
+              <h4>📦 اطلاعات مشتری</h4>
+              <div class="form-group">
+                <label for="fullName">نام کامل</label>
+                <input type="text" id="fullName" name="fullName" required />
+              </div>
+              <div class="form-group">
+                <label for="email">ایمیل</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">شماره همراه</label>
+                <input type="tel" id="phone" name="phone" required />
+              </div>
+              <div class="form-group">
+                <label for="address">آدرس</label>
+                <input type="text" id="address" name="address" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">شهر</label>
+                  <input type="text" id="city" name="city" required />
+                </div>
+                <div class="form-group">
+                  <label for="zipCode">کد پستی</label>
+                  <input type="text" id="zipCode" name="zipCode" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="country">کشور</label>
+                <select id="country" name="country" required>
+                  <option value="">انتخاب کشور</option>
+                  <option value="US">آمریکا</option>
+                  <option value="CA">کانادا</option>
+                  <option value="UK">انگلیس</option>
+                  <option value="AU">استرالیا</option>
+                  <option value="DE">آلمان</option>
+                  <option value="FR">فرانسه</option>
+                  <option value="IT">ایتالیا</option>
+                  <option value="ES">اسپانیا</option>
+                  <option value="NL">هلند</option>
+                  <option value="JP">ژاپن</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h4>💳 اطلاعات پرداخت</h4>
+              <div class="payment-methods">
+                <div
+                  class="payment-method active"
+                  onclick="selectPayment('credit')"
+                >
+                  💳 کارت اعتباری
+                </div>
+                <div class="payment-method" onclick="selectPayment('paypal')">
+                  🟦 PayPal
+                </div>
+                <div class="payment-method" onclick="selectPayment('apple')">
+                  📱 Apple Pay
+                </div>
+              </div>
+              <div id="creditCardForm">
+                <div class="form-group">
+                  <label for="cardNumber">شماره کارت</label>
+                  <input
+                    type="text"
+                    id="cardNumber"
+                    name="cardNumber"
+                    placeholder="1234 5678 9012 3456"
+                    required
+                  />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="expiryDate">تاریخ انقضا</label>
+                    <input
+                      type="text"
+                      id="expiryDate"
+                      name="expiryDate"
+                      placeholder="MM/YY"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input
+                      type="text"
+                      id="cvv"
+                      name="cvv"
+                      placeholder="123"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="cardName">نام درج شده بر روی کارت</label>
+                  <input type="text" id="cardName" name="cardName" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="total-price" id="checkoutTotal">مجموع: $0.00</div>
+            <button type="submit" class="place-order-btn">
+              🚀 Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
+          <a href="#shipping">Shipping Info</a>
+        </div>
+        <p>&copy; 2026 فروشگاه ما . تمامی حقوق محفوظ است</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <div
+      id="ai-chat-wrapper"
+      style="
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        font-family: 'Tahoma', sans-serif;
+        direction: rtl;
+      "
+    >
+      <button
+        onclick="toggleChat()"
+        style="
+          background: #1a1a1a;
+          color: white;
+          border: none;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          cursor: pointer;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+          font-size: 24px;
+          transition: 0.3s hover;
+        "
+      >
+        💬
+      </button>
+
+      <div
+        id="chat-window"
+        style="
+          display: none;
+          width: 350px;
+          height: 500px;
+          background: white;
+          border-radius: 15px;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+          position: absolute;
+          bottom: 80px;
+          right: 0;
+          flex-direction: column;
+          overflow: hidden;
+          border: 1px solid #eee;
+        "
+      >
+        <div
+          style="
+            background: #1a1a1a;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div
+              style="
+                width: 10px;
+                height: 10px;
+                background: #00ff00;
+                border-radius: 50%;
+              "
+            ></div>
+            <span style="font-weight: bold; font-size: 14px"
+              >پشتیبان هوشمند لباس</span
+            >
+          </div>
+          <button
+            onclick="toggleChat()"
+            style="
+              background: none;
+              border: none;
+              color: white;
+              cursor: pointer;
+              font-size: 20px;
+            "
+          >
+            ×
+          </button>
+        </div>
+
+        <div
+          id="chat-box"
+          style="
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #fdfdfd;
+          "
+        >
+          <div
+            style="
+              align-self: flex-start;
+              background: #f0f0f0;
+              padding: 10px 14px;
+              border-radius: 0 15px 15px 15px;
+              font-size: 13px;
+              max-width: 85%;
+              line-height: 1.6;
+              color: #333;
+            "
+          >
+            سلام! خوش اومدید. من مشاور استایل شما هستم. چطور می‌تونم کمکتون کنم؟
+            😊
+          </div>
+        </div>
+
+        <div
+          style="
+            padding: 12px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 8px;
+            background: white;
+          "
+        >
+          <input
+            type="text"
+            id="user-input"
+            placeholder="سوال خود را اینجا بنویسید..."
+            style="
+              flex: 1;
+              border: 1px solid #ddd;
+              padding: 10px 15px;
+              border-radius: 25px;
+              outline: none;
+              font-size: 13px;
+              font-family: 'Tahoma';
+            "
+          />
+          <button
+            onclick="sendMessage()"
+            style="
+              background: #1a1a1a;
+              color: white;
+              border: none;
+              padding: 8px 18px;
+              border-radius: 25px;
+              cursor: pointer;
+              font-size: 13px;
+              font-weight: bold;
+            "
+          >
+            ارسال
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_KEY = "AIzaSyAqpTE4setyDcnRf4iA9Y-3KFWbGcZjoyg";
+      const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+
+      const SYSTEM_PROMPT =
+        "تو یک دستیار متخصص مد و پوشاک هستی. نام تو 'دستیار Clothing App' است. فقط به سوالات مربوط به لباس، ست کردن رنگ‌ها و انتخاب استایل به زبان فارسی پاسخ بده. کوتاه و صمیمی حرف بزن.";
+
+      function toggleChat() {
+        const chatWin = document.getElementById("chat-window");
+        chatWin.style.display =
+          chatWin.style.display === "none" || chatWin.style.display === ""
+            ? "flex"
+            : "none";
+      }
+
+      async function sendMessage() {
+        const inputField = document.getElementById("user-input");
+        const chatBox = document.getElementById("chat-box");
+        const userMessage = inputField.value.trim();
+
+        if (!userMessage) return;
+
+        chatBox.innerHTML += `<div style="align-self: flex-end; background: #1a1a1a; color: white; padding: 10px 14px; border-radius: 15px 15px 0 15px; font-size: 13px; max-width: 85%; line-height: 1.6;">${userMessage}</div>`;
+        inputField.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        const typingMsg = document.createElement("div");
+        typingMsg.id = "typing-id";
+        typingMsg.innerHTML = `<span style="font-size: 11px; color: #999; margin-right: 10px;">در حال بررسی...</span>`;
+        chatBox.appendChild(typingMsg);
+
+        try {
+          const response = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    {
+                      text:
+                        SYSTEM_PROMPT + "\n کاربر سوال کرده: " + userMessage,
+                    },
+                  ],
+                },
+              ],
+            }),
+          });
+
+          const data = await response.json();
+          const typingElement = document.getElementById("typing-id");
+          if (typingElement) typingElement.remove();
+
+          if (data.candidates && data.candidates[0].content) {
+            const aiResponse = data.candidates[0].content.parts[0].text;
+            chatBox.innerHTML += `<div style="align-self: flex-start; background: #f0f0f0; color: #333; padding: 10px 14px; border-radius: 0 15px 15px 15px; font-size: 13px; max-width: 85%; line-height: 1.6;">${aiResponse}</div>`;
+          } else {
+            throw new Error("پاسخ نامعتبر");
+          }
+        } catch (error) {
+          const typingElement = document.getElementById("typing-id");
+          if (typingElement) typingElement.remove();
+          chatBox.innerHTML += `<div style="color: #d93025; font-size: 12px; text-align: center; background: #ffeaea; padding: 5px; border-radius: 10px;">خطا در اتصال! لطفاً فیلترشکن خود را بررسی کنید.</div>`;
+          console.error("Error:", error);
+        }
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      document
+        .getElementById("user-input")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") sendMessage();
+        });
+    </script>
+  </body>
+</html>
